@@ -7,7 +7,7 @@ CHROMA_PATH = "data/chroma_db"
 @tool
 def search_company_policies(query: str) -> str:
     """Şirketin tedarikçi SLA, gecikme cezası ve mücbir sebep politikalarında arama yapar."""
-        embeddings = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")
+    embeddings = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")
     vectorstore = Chroma(
         persist_directory=CHROMA_PATH,
         embedding_function=embeddings
@@ -22,4 +22,4 @@ def search_company_policies(query: str) -> str:
         section = doc.metadata.get("section", "-")
         results.append(f"[{source} - Bölüm {section}]: {doc.page_content}")
 
-    return "\n\n".join(results)# Vektör arama araçları
+    return "\n\n".join(results)
